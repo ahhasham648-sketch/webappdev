@@ -1,11 +1,19 @@
 // Home page introduces the portfolio and provides a mission statement for the developer.
 // It includes links to the About Me and Projects pages, as well as a brief overview of the developer's goals and approach to learning and building projects.
 
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 export default function Home() {
+  // Confirmation passed from the Contact or Sign Up form after a redirect.
+  const flash = useLocation().state?.flash;
+
   return (
     <main className="home-page">
+      {flash && (
+        <p className="flash-message" role="status">
+          {flash}
+        </p>
+      )}
       <section className="home-hero">
         <p className="home-eyebrow">COMP229 React Portfolio</p>
         <h2>Welcome to my personal portfolio.</h2>

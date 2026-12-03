@@ -1,17 +1,16 @@
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom'
+import { useAuth } from './auth/AuthContext'
+import { createItem } from './lib/api'
+import ContactForm from './forms/ContactForm'
 
 export default function Contact() {
-  const navigate = useNavigate();
+  const navigate = useNavigate()
+  const { isAdmin } = useAuth()
 
-  function handleSubmit(event) {
-    event.preventDefault();
-
-    const formData = new FormData(event.currentTarget);
-    const contactInfo = Object.fromEntries(formData.entries());
-
-    console.log('Contact form submitted:', contactInfo);
-    event.currentTarget.reset();
-    navigate('/');
+  // Saves the message to MongoDB, then returns to Home with a confirmation.
+  const handleSubmit = async (values) => {
+    await createItem('contacts', values)
+    navigate('/', { state: { flash: 'Thanks! Your message was sent.' } })
   }
 
   return (
@@ -25,37 +24,17 @@ export default function Contact() {
         </p>
       </section>
 
+      {isAdmin && (
+        <div className="admin-toolbar">
+          <span className="admin-badge">Admin</span>
+          <Link className="button secondary-button" to="/messages">
+            Manage messages
+          </Link>
+        </div>
+      )}
+
       <section className="contact-layout">
-        <form className="contact-form" onSubmit={handleSubmit}>
-          <label>
-            First Name
-            <input name="firstName" type="text" required />
-          </label>
-
-          <label>
-            Last Name
-            <input name="lastName" type="text" required />
-          </label>
-
-          <label>
-            Email
-            <input name="email" type="email" required />
-          </label>
-
-          <label>
-            Phone Number
-            <input name="phone" type="tel" />
-          </label>
-
-          <label className="message-field">
-            Message
-            <textarea name="message" rows="6" required></textarea>
-          </label>
-
-          <button className="button primary-button contact-submit" type="submit">
-            Send Message
-          </button>
-        </form>
+        <ContactForm onSubmit={handleSubmit} />
 
         <aside className="contact-card">
           <h3>Contact Details</h3>
@@ -71,5 +50,5 @@ export default function Contact() {
         </aside>
       </section>
     </main>
-  );
+  )
 }
