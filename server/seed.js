@@ -28,8 +28,8 @@ const starterProjects = [
     type: "Team Arcade Website",
     completion: new Date("2026-11-24"),
     description:
-      "An arcade-style website built by a team of game development students, featuring a collection of classic and modern browser games with a leaderboard, light and dark themes, and registration. Games include Retro Paddle, a 1970s-style paddle tennis game built with HTML5 Canvas and the Web Audio API.",
-    tools: ["HTML", "CSS", "JavaScript", "HTML5 Canvas"],
+      "A full stack arcade website built by a team of five game development students at Centennial College, with nine browser games, online multiplayer and server-saved leaderboards. I built the About, Contact and Admin pages and the Retro Paddle game, a 1970s-style paddle tennis game made with HTML5 Canvas.",
+    tools: ["React", "Node.js", "Express", "MongoDB", "HTML5 Canvas"],
     image: "/reachnid.jpg",
   },
   {
