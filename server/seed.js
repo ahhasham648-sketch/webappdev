@@ -14,6 +14,26 @@ const owner = {
 const starterProjects = [
   {
     ...owner,
+    title: "In The Spire",
+    type: "Unity 2D Game",
+    completion: new Date("2026-12-15"),
+    description:
+      "A 2D pixel-art action platformer made in Unity with C#. The hero Vaelor fights through a forest, caves and the Spire itself, facing goblins, golems, bats and minibosses, collecting potions, using checkpoints and avoiding lava, before a dedicated boss level against Calderus with an ending cutscene.",
+    tools: ["Unity", "C#", "2D Pixel Art", "WebGL"],
+    image: "/inthespire.jpg",
+  },
+  {
+    ...owner,
+    title: "REACHNID",
+    type: "Team Arcade Website",
+    completion: new Date("2026-11-24"),
+    description:
+      "An arcade-style website built by a team of game development students, featuring a collection of classic and modern browser games with a leaderboard, light and dark themes, and registration. Games include Retro Paddle, a 1970s-style paddle tennis game built with HTML5 Canvas and the Web Audio API.",
+    tools: ["HTML", "CSS", "JavaScript", "HTML5 Canvas"],
+    image: "/reachnid.jpg",
+  },
+  {
+    ...owner,
     title: "Trimly",
     type: "Barber Booking Marketplace",
     completion: new Date("2026-04-30"),
@@ -92,12 +112,22 @@ export async function seedContent() {
   }
 }
 
+// Adds any starter project whose title is not in the database yet
+// (used by `npm run seed` so new starter projects reach an existing database).
+export async function addMissingProjects() {
+  const existing = new Set((await Project.find().select("title")).map((p) => p.title));
+  const missing = starterProjects.filter((p) => !existing.has(p.title));
+  if (missing.length) await Project.insertMany(missing);
+  console.log("Added %d missing projects.", missing.length);
+}
+
 // `npm run seed` runs this file directly.
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     await mongoose.connect(config.mongoUri);
     await ensureAdmin();
     await seedContent();
+    await addMissingProjects();
     console.log("Seeding complete.");
   } catch (error) {
     console.error("Seeding failed:", error.message);

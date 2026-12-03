@@ -50,7 +50,8 @@ requests to the Express server on port 5000.
 
 On first start the server creates the **admin account** in MongoDB and adds
 the starter Education and Project records if those collections are empty.
-You can also run this on its own with `npm run seed`.
+You can also run this on its own with `npm run seed`, which also adds any
+starter project that is missing from an existing database.
 
 ### Admin credentials (hardcoded in the database)
 
