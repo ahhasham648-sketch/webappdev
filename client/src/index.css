@@ -491,6 +491,8 @@ p {
   aspect-ratio: 16 / 10;
   border-bottom: 1px solid var(--border);
   display: block;
+  /* height: auto stops the img's height attribute from fixing it at 500px */
+  height: auto;
   object-fit: cover;
   object-position: top;
   width: 100%;
