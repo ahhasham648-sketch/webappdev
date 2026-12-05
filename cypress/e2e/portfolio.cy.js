@@ -18,7 +18,7 @@ describe("Visitor", () => {
     cy.get(".project-card").should("have.length.at.least", 1);
     cy.contains(".project-card", "In The Spire").should("be.visible");
     cy.contains("button", "Edit").should("not.exist"); // visitors cannot edit
-    cy.screenshot("01-visitor-projects");
+    cy.screenshot("01-visitor-projects", { capture: "viewport" });
   });
 
   it("sends a message with the Contact form", () => {
@@ -32,7 +32,7 @@ describe("Visitor", () => {
 
     cy.location("pathname").should("eq", "/");
     cy.contains("Thanks! Your message was sent.").should("be.visible");
-    cy.screenshot("02-contact-sent");
+    cy.screenshot("02-contact-sent", { capture: "viewport" });
   });
 });
 
@@ -63,7 +63,7 @@ describe("Authentication", () => {
 
     cy.visit("/messages");
     cy.contains("Admin access required.").should("be.visible");
-    cy.screenshot("03-user-blocked");
+    cy.screenshot("03-user-blocked", { capture: "viewport" });
 
     cy.signOut();
   });
@@ -82,7 +82,7 @@ describe("Admin", () => {
     cy.get("textarea[name=description]").type("Created by an end-to-end test.");
     cy.contains("button", "Add qualification").click();
     cy.contains(".education-card", title).should("be.visible");
-    cy.screenshot("04-qualification-created");
+    cy.screenshot("04-qualification-created", { capture: "viewport" });
 
     cy.clickInCard(".education-card", title, "Edit");
     cy.get("input[name=title]").clear().type(`${title} (edited)`);
@@ -104,7 +104,7 @@ describe("Admin", () => {
     cy.get("textarea[name=description]").type("Created by an end-to-end test.");
     cy.contains("button", "Add project").click();
     cy.contains(".project-card", title).should("contain", "Cypress").and("contain", "JavaScript");
-    cy.screenshot("05-project-created");
+    cy.screenshot("05-project-created", { capture: "viewport" });
 
     cy.clickInCard(".project-card", title, "Edit");
     cy.get("input[name=title]").clear().type(`${title} v2`);
@@ -118,7 +118,7 @@ describe("Admin", () => {
   it("reads, updates and deletes a contact message", () => {
     cy.get("nav").contains("Messages").click();
     cy.contains(".message-card", `Visitor ${run}`).should("contain", "Hello from the Cypress end-to-end test!");
-    cy.screenshot("06-admin-messages");
+    cy.screenshot("06-admin-messages", { capture: "viewport" });
 
     cy.clickInCard(".message-card", `Visitor ${run}`, "Edit");
     cy.get("input[name=phone]").clear().type("416-555-0199");

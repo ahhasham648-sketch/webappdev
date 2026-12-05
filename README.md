@@ -98,7 +98,7 @@ Start the full app, then run Cypress (it records a video in `cypress/videos`):
 
 ```bash
 npm run build && npm start    # app on http://localhost:5000
-npm run e2e                   # headless run with video
+npm run e2e                   # headless run in Chrome, with video
 npm run e2e:open              # interactive Cypress window
 ```
 
@@ -120,27 +120,33 @@ What changed: images resized and converted to WebP (`client/public/images`),
 splitting with `React.lazy`, long cache headers for hashed assets, a meta
 description and `robots.txt`, and a darker grey for links to pass colour contrast.
 
-## Deployment (Assignment 4)
+## Deployment (Assignment 4) – Vercel + MongoDB Atlas
 
-The app deploys as **one Node web service**: Express serves the API and the
-built React app from `client/dist`. The database is **MongoDB Atlas**.
+On **Vercel** the React app is served from Vercel's CDN and the Express API runs
+as **one serverless function** (`api/index.js`), which reuses the MongoDB
+connection between requests (`server/db.js`). `vercel.json` holds the build
+settings, the rewrites (`/api/*` and `/auth/*` → the function, every other page →
+`index.html`) and cache headers. The database is **MongoDB Atlas**.
 
-1. **MongoDB Atlas** – create a free M0 cluster, add a database user, allow
-   network access from `0.0.0.0/0`, and copy the connection string
-   (`mongodb+srv://…/Portfolio`).
-2. **Render** – New → **Blueprint** → pick this GitHub repo. `render.yaml` sets
-   the build (`npm ci && npm run build`) and start (`npm start`) commands.
-   Enter `MONGODB_URI`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` when asked
-   (`JWT_SECRET` is generated for you).
-3. Open the `onrender.com` URL. The admin account and starter content are created
-   on the first start.
+1. **MongoDB Atlas** – a cluster, a database user, network access from
+   `0.0.0.0/0`, and the connection string with `/Portfolio` as the database:
+   `mongodb+srv://USER:PASSWORD@cluster0.xxxxx.mongodb.net/Portfolio?retryWrites=true&w=majority`
+2. **Vercel** – Add New → Project → import this GitHub repo. Leave the build
+   settings as they are (`vercel.json` sets them) and add these
+   **Environment Variables**:
+   `MONGODB_URI`, `JWT_SECRET` (a long random string), `ADMIN_EMAIL`, `ADMIN_PASSWORD`.
+3. Deploy, then open the `vercel.app` URL. The admin account and starter content
+   are created on the first request.
+
+`npm start` still runs the same app as a normal Node server (used by CI and
+for local production testing).
 
 ### CI/CD
 
 - **CI:** `.github/workflows/ci.yml` runs lint, unit tests, the build and the
   Cypress tests on every push and pull request.
-- **CD:** Render redeploys automatically whenever `main` changes (for example
-  after merging a pull request).
+- **CD:** Vercel deploys every push: `main` goes to the production URL, other
+  branches get their own preview URL.
 
 ## Screenshots to include in the Word document
 

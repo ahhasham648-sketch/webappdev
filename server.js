@@ -1,14 +1,15 @@
+// Local / traditional server: `npm start` (production) or `npm run dev`.
+// On Vercel the app runs as a serverless function instead (see api/index.js).
 import config from "./config/config.js";
 import app from "./server/express.js";
-import mongoose from "mongoose";
-import { ensureAdmin, seedContent } from "./server/seed.js";
+import { connectDatabase } from "./server/db.js";
 
 // The database can take a few seconds to accept connections (a CI container
 // starting up, or MongoDB Atlas waking up), so retry before giving up.
 async function connectWithRetry(attempts = 5, delayMs = 3000) {
   for (let attempt = 1; ; attempt++) {
     try {
-      await mongoose.connect(config.mongoUri, { serverSelectionTimeoutMS: 10000 });
+      await connectDatabase();
       return;
     } catch (error) {
       if (attempt >= attempts) throw error;
@@ -26,8 +27,6 @@ async function connectWithRetry(attempts = 5, delayMs = 3000) {
 try {
   await connectWithRetry();
   console.log("Connected to the Portfolio database.");
-  await ensureAdmin();
-  await seedContent();
   app.listen(config.port, () => {
     console.info("Server started on port %s.", config.port);
   });
