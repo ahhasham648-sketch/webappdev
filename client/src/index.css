@@ -242,6 +242,33 @@ p {
   margin-top: 18px;
 }
 
+/* Home page "Currently working on" section */
+.current-work {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  grid-column: 1 / -1;
+  padding: 30px 34px;
+}
+
+.current-work h3 {
+  font-size: 1.45rem;
+  line-height: 1.25;
+}
+
+.current-work p:last-child {
+  color: var(--muted);
+  line-height: 1.75;
+  margin-top: 12px;
+  max-width: 900px;
+}
+
+.current-work strong {
+  color: var(--heading);
+}
+
 /* About page styles */
 .about-page {
   display: grid;

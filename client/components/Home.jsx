@@ -44,6 +44,20 @@ export default function Home() {
           clear communication, and thoughtful design.
         </p>
       </section>
+
+      {/* Currently working on section */}
+      <section className="current-work" aria-labelledby="current-work-title">
+        <p className="section-label">Currently Working On</p>
+        <h3 id="current-work-title">What I am building right now.</h3>
+        <p>
+          This term I am finishing <strong>In The Spire</strong>, a 2D pixel-art
+          platformer in Unity with a final boss fight against Calderus, and taking
+          this portfolio from a React site to a full stack app: Express and
+          MongoDB Atlas, sign in with user roles, automated tests with Vitest and
+          Cypress, and continuous deployment on Vercel, so every update I merge
+          on GitHub goes live on its own.
+        </p>
+      </section>
     </main>
   );
 }
