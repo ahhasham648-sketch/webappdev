@@ -15,7 +15,7 @@ export default function Layout() {
     <div>
       <header className="site-header">
         <Link className="brand" to="/" aria-label="My Portfolio home">
-          <img src="/portfolio-logo.png" alt="Portfolio logo" />
+          <img src="/images/portfolio-logo.webp" alt="Portfolio logo" width="54" height="54" />
           <span>My Portfolio</span>
         </Link>
 

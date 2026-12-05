@@ -65,10 +65,20 @@ export default function Project() {
       )}
 
       <section className="projects-grid" aria-label="Project list">
-        {items.map((project) => (
+        {items.map((project, index) => (
           <article className="project-card" key={project._id}>
             {project.image && (
-              <img className="project-image" src={project.image} alt={`${project.title} screenshot`} />
+              <img
+                className="project-image"
+                src={project.image}
+                alt={`${project.title} screenshot`}
+                width="800"
+                height="500"
+                decoding="async"
+                // The first card is above the fold: load it right away; the rest can wait.
+                loading={index < 3 ? 'eager' : 'lazy'}
+                fetchPriority={index === 0 ? 'high' : 'auto'}
+              />
             )}
             <p className="project-type">
               {[project.type, formatDate(project.completion)].filter(Boolean).join(' · ')}

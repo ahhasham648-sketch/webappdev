@@ -20,7 +20,7 @@ const starterProjects = [
     description:
       "A 2D pixel-art action platformer made in Unity with C#. The hero Vaelor fights through a forest, caves and the Spire itself, facing goblins, golems, bats and minibosses, collecting potions, using checkpoints and avoiding lava, before a dedicated boss level against Calderus with an ending cutscene.",
     tools: ["Unity", "C#", "2D Pixel Art", "WebGL"],
-    image: "/inthespire.jpg",
+    image: "/images/in-the-spire.webp",
   },
   {
     ...owner,
@@ -30,7 +30,7 @@ const starterProjects = [
     description:
       "A full stack arcade website built by a team of five game development students at Centennial College, with nine browser games, online multiplayer and server-saved leaderboards. I built the About, Contact and Admin pages and the Retro Paddle game, a 1970s-style paddle tennis game made with HTML5 Canvas.",
     tools: ["React", "Node.js", "Express", "MongoDB", "HTML5 Canvas"],
-    image: "/reachnid.jpg",
+    image: "/images/reachnid.webp",
   },
   {
     ...owner,
@@ -40,7 +40,7 @@ const starterProjects = [
     description:
       "A modern barber booking marketplace built with Next.js, React, TypeScript, Tailwind CSS, and Supabase. It supports shops, barbers, services, booking times, admin tools, and customer notifications.",
     tools: ["Next.js", "React", "TypeScript", "Supabase"],
-    image: "/trimlyy.png",
+    image: "/images/trimly.webp",
   },
   {
     ...owner,
@@ -50,7 +50,7 @@ const starterProjects = [
     description:
       "A full stack portfolio built with React, Vite, Express and MongoDB, with sign in, user roles and admin tools to manage education, projects and contact messages.",
     tools: ["React", "Express", "MongoDB", "JWT"],
-    image: "/project-portfolio.png",
+    image: "/images/project-portfolio.webp",
   },
   {
     ...owner,
@@ -60,7 +60,7 @@ const starterProjects = [
     description:
       "A 2D action platformer developed in Unity using C#. The player fights ninja enemies, avoids traps, navigates the level and defeats a final boss. Built player movement, enemy behaviour, animations, collisions, physics, combat and level design.",
     tools: ["Unity", "C#", "Game Design", "OOP"],
-    image: "/draagonwarrior.png",
+    image: "/images/dragon-warrior-rush.webp",
   },
 ];
 
@@ -109,6 +109,22 @@ export async function seedContent() {
   if ((await Qualification.countDocuments()) === 0) {
     await Qualification.insertMany(starterQualifications);
     console.log("Seeded %d qualifications.", starterQualifications.length);
+  }
+  await upgradeImagePaths();
+}
+
+// Older databases point at the original full-size images; switch them to the
+// smaller WebP versions in /images (the old files still exist, so nothing breaks).
+const optimizedImages = {
+  "/inthespire.jpg": "/images/in-the-spire.webp",
+  "/reachnid.jpg": "/images/reachnid.webp",
+  "/trimlyy.png": "/images/trimly.webp",
+  "/project-portfolio.png": "/images/project-portfolio.webp",
+  "/draagonwarrior.png": "/images/dragon-warrior-rush.webp",
+};
+export async function upgradeImagePaths() {
+  for (const [oldPath, newPath] of Object.entries(optimizedImages)) {
+    await Project.updateMany({ image: oldPath }, { $set: { image: newPath } });
   }
 }
 

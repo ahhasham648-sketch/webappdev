@@ -4,9 +4,12 @@ function About() {
       <section className="about-card">
         <div className="about-image-wrap">
           <img
-            src="/AhmedAl-Hasham.jpeg"
+            src="/images/ahmad-al-hasham.webp"
             alt="Ahmad Al-Hasham profile image"
             className="profile-image"
+            width="640"
+            height="913"
+            fetchPriority="high"
           />
         </div>
 

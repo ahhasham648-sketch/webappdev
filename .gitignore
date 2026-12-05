@@ -25,3 +25,8 @@ dist-ssr
 
 # Environment variables
 .env
+
+# Test output
+cypress/videos
+cypress/screenshots
+client/.vitest

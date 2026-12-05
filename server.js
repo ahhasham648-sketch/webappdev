@@ -3,10 +3,6 @@ import app from "./server/express.js";
 import mongoose from "mongoose";
 import { ensureAdmin, seedContent } from "./server/seed.js";
 
-app.get("/", (req, res) => {
-  res.json({ message: "Portfolio API is running." });
-});
-
 try {
   await mongoose.connect(config.mongoUri);
   console.log("Connected to the Portfolio database.");
