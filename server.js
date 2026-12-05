@@ -3,8 +3,28 @@ import app from "./server/express.js";
 import mongoose from "mongoose";
 import { ensureAdmin, seedContent } from "./server/seed.js";
 
+// The database can take a few seconds to accept connections (a CI container
+// starting up, or MongoDB Atlas waking up), so retry before giving up.
+async function connectWithRetry(attempts = 5, delayMs = 3000) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await mongoose.connect(config.mongoUri, { serverSelectionTimeoutMS: 10000 });
+      return;
+    } catch (error) {
+      if (attempt >= attempts) throw error;
+      console.warn(
+        "Database not ready (attempt %d of %d): %s. Retrying…",
+        attempt,
+        attempts,
+        error.message,
+      );
+      await new Promise((resolve) => setTimeout(resolve, delayMs));
+    }
+  }
+}
+
 try {
-  await mongoose.connect(config.mongoUri);
+  await connectWithRetry();
   console.log("Connected to the Portfolio database.");
   await ensureAdmin();
   await seedContent();
